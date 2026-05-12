@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-shell text-ink antialiased;
+  background: #f8fafc;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 42, 31, 0.22) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 42, 31, 0.18);
+  border-radius: 999px;
+}
+
+input,
+select,
+textarea {
+  @apply outline-none;
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-card;
+  }
+
+  .section-card {
+    @apply app-card p-5 md:p-6;
+  }
+
+  .input-base {
+    @apply h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100;
+  }
+
+  .textarea-base {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100;
+  }
+
+  .label-text {
+    @apply text-sm font-medium text-slate-700;
+  }
+
+  .helper-text {
+    @apply text-xs text-slate-500;
+  }
+
+  .error-text {
+    @apply text-xs text-rose-600;
+  }
+}
