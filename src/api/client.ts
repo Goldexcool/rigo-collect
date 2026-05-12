@@ -1,6 +1,10 @@
 import { IssueTokenApiResponse, IssueTokenResponse, NestError } from "@/types/api";
 
-const DEFAULT_BASE_URL = "https://baas-staging-api.rigofinance.com/v1";
+const FALLBACK_BASE_URL = "https://baas-staging-api.rigofinance.com/v1";
+const DEFAULT_BASE_URL =
+  process.env.RIGO_API_BASE_URL ||
+  process.env.NEXT_PUBLIC_RIGO_API_BASE_URL ||
+  FALLBACK_BASE_URL;
 const DEFAULT_REQUEST_TIMEOUT_MS = 20000;
 const TOKEN_REFRESH_BUFFER_MS = 30_000;
 const STORAGE_KEYS = {
@@ -13,8 +17,8 @@ export const RIGO_AUTH_CHANGED_EVENT = "rigo-auth-changed";
 
 let inflightTokenRequest: Promise<string> | null = null;
 
-function getPublicBaseUrl() {
-  return process.env.NEXT_PUBLIC_RIGO_API_BASE_URL || DEFAULT_BASE_URL;
+function getPublicBaseUrl(): string {
+  return process.env.NEXT_PUBLIC_RIGO_API_BASE_URL || DEFAULT_BASE_URL || FALLBACK_BASE_URL;
 }
 
 type QueryValue = string | number | boolean | undefined;
